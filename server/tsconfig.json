@@ -16,6 +16,7 @@
   "exclude": [
     "test/frontend-adapter.test.ts",
     "test/geometry.test.ts",
+    "test/district-routes.test.ts",
     "test/combat-parity.test.ts",
     "test/shared-parity.test.ts",
     "test/hosted-leave.test.ts",
