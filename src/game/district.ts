@@ -660,11 +660,11 @@ export function buildDistrict(scene: THREE.Object3D): District {
   cyl(-40, 9, -12, 1.5, 2.4, { seg: 12 });
   box(-31, 9, -18, 1.6, 1.4, 1.6, { ink: INK.ORANGE });
   box(-30, 9, -10, 2.2, 1, 2.2, { ink: INK.BLACK });
-  // the yard outside: stacked containers on a loading dock
-  slab(-45, -6, -27, -2.2, 1.2, 0.4);
-  box(-31, 1.2, -4, 6, 2.6, 2.6, { ink: INK.GREEN });
-  box(-31, 3.8, -3.7, 5.4, 2.4, 2.4, { ink: INK.ORANGE });
-  box(-38, 0, -3.4, 2.4, 1.2, 2.4, { ink: INK.BLUE });
+  // the yard outside: stacked containers, standing on the street. (A loading
+  // dock used to float here at 0.8–1.2 m on one small crate: too high to step
+  // onto and too low to walk under, so it walled off the north door.)
+  box(-31, 0, -4, 6, 2.6, 2.6, { ink: INK.GREEN });
+  box(-31, 2.6, -3.7, 5.4, 2.4, 2.4, { ink: INK.ORANGE });
   spawn(-41, 0, -18);
   spawn(-34, 0, -9);
   spawn(-31, 0, -12);
@@ -681,18 +681,21 @@ export function buildDistrict(scene: THREE.Object3D): District {
   for (const x of [28.5, 33.5, 38.5, 43.5]) {
     for (const z of [-20.5, -15.5, -10.5]) box(x, 0, z, 0.9, 4.2, 0.9, { ink: INK.BLACK });
   }
-  // deck 1, built as four plates around a stairwell opening
+  // Deck 1, built as four plates around a stairwell opening. Each stair's top
+  // tread meets the plate it lands on, and the opening above it starts before
+  // the first tread where a 1.7 m body would hit the deck overhead. Openings
+  // shorter than that stopped players halfway up both stairs.
+  // server/test/district-routes.test.ts walks both.
   slab(26, -22, 28, -6, 4.2, 0.4);
   slab(34, -22, 46, -6, 4.2, 0.4);
-  slab(28, -22, 34, -16, 4.2, 0.4);
+  slab(28, -22, 34, -18, 4.2, 0.4);
   slab(28, -13, 34, -6, 4.2, 0.4);
-  stairs(31, 0, -21.6, "+z", 15, 3, { rise: 0.28, run: 0.5 });
-  // deck 2, half the footprint, with its own opening
+  stairs(31, 0, -20.5, "+z", 15, 3, { rise: 0.28, run: 0.5 });
+  // deck 2, half the footprint (z -14..-6), open over its stair
   slab(26, -14, 40, -6, 8.4, 0.4);
   slab(44, -14, 46, -6, 8.4, 0.4);
-  slab(40, -14, 44, -11, 8.4, 0.4);
   slab(40, -8, 44, -6, 8.4, 0.4);
-  stairs(42, 4.2, -13.6, "+z", 15, 3, { rise: 0.28, run: 0.5 });
+  stairs(42, 4.2, -15.5, "+z", 15, 3, { rise: 0.28, run: 0.5 });
   // kerbs along the open edges
   box(36, 4.2, -22, 20, 0.5, 0.4, { ink: INK.BLACK });
   box(36, 4.2, -6, 20, 0.5, 0.4, { ink: INK.BLACK });
@@ -774,7 +777,6 @@ export function buildDistrict(scene: THREE.Object3D): District {
   box(-8, 0, -18, 4, 1.1, 1.2);
   box(8, 0, -18, 4, 1.1, 1.2);
   box(0, 0, 22, 5, 0.5, 1.4);
-  box(-24, 0, -18, 2.4, 2.6, 2.4, { ink: INK.ORANGE });
   box(26, 0, -18, 2.4, 2.6, 2.4, { ink: INK.GREEN });
 
   /* ---------------- decor beyond the walls ---------------- */
